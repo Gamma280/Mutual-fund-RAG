@@ -1,0 +1,16 @@
+playwright
+beautifulsoup4
+langchain
+langchain-community
+langchain-huggingface
+sentence-transformers
+chromadb
+langchain-groq
+python-dotenv
+nltk
+fastapi
+uvicorn
+pydantic
+cachetools
+pypdf
+requests

@@ -1,0 +1,48 @@
+name: Daily Mutual Fund Fact Scraper
+
+on:
+  schedule:
+    # Runs at 03:45 UTC (09:15 AM IST) every single day
+    - cron: '45 3 * * *'
+  workflow_dispatch: 
+    # Allows you to manually click a "Run Workflow" button in GitHub's Actions UI
+
+permissions:
+  # Allows the background runner to commit the offline database back to your repository
+  contents: write 
+
+jobs:
+  scrape-and-update:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout the repository
+      uses: actions/checkout@v4
+      
+    - name: Set up Python 3.11 Backend
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+        cache: 'pip'
+
+    - name: Install Pure Tech Stack Dependencies
+      run: |
+        pip install -r requirements.txt
+        python -m playwright install --with-deps chromium
+
+    - name: Execute Phase 1 Data Ingestion (Playwright Headless)
+      run: |
+        python src/data_ingestion.py
+        
+    - name: Commit Updated Vector Database to Git
+      run: |
+        # Identify the committer identity
+        git config --global user.name "Groww RAG Bot"
+        git config --global user.email "bot@rag.local"
+        
+        # Stage only the Database updates
+        git add chroma_db/
+        
+        # We only commit if the Playwright scraper actually found new table details/Exit loads today!
+        git commit -m "chore: Daily automated DB refresh with latest Mutual Fund facts" || exit 0
+        git push

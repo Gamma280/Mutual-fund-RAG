@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groww Assistance | Expert Navigator</title>
+    <!-- Editor Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar-left">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#00D09C"/><path d="M12 6L14 10H16L13.5 12.5L14.5 16.5L12 14.5L9.5 16.5L10.5 12.5L8 10H10L12 6Z" fill="white"/></svg>
+                </div>
+                <div class="brand-text">
+                    <h1>Groww Assistance</h1>
+                    <span class="subtitle">EXPERT NAVIGATOR</span>
+                </div>
+            </div>
+
+            <button class="btn-new-chat" id="newChatBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                New Chat
+            </button>
+
+            <div class="sample-inquiries">
+                <div class="section-title">SAMPLE INQUIRIES</div>
+                <ul id="sampleList">
+                    <li>What is exit load?</li>
+                    <li>Expense ratio of fund?</li>
+                    <li>What is risk level?</li>
+                    <li>Fund invests in what?</li>
+                    <li>What is benchmark index?</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-bottom">
+                <button class="btn-settings">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    Settings
+                </button>
+                <div class="pro-card">
+                    <h4>Upgrade to Pro</h4>
+                    <p>Access real-time portfolio tracking and expert insights.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Canvas -->
+        <main class="chat-canvas">
+            <div class="chat-disclaimer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#bd5c25" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                FACTS ONLY, NO INVESTMENT ADVICE
+            </div>
+
+            <div class="chat-feed" id="chatFeed">
+                <!-- Welcome Bot Message -->
+                <div class="message-wrapper bot">
+                    <div class="bot-avatar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#00D09C"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a3 3 0 0 1 3 3h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v1a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-1H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h1a3 3 0 0 1 3-3h1V5.73A2 2 0 0 1 12 2zm-2 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm4 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" fill="white"/></svg>
+                    </div>
+                    <div class="message-bubble bot-card">
+                        <div class="bubble-header">
+                            <span class="badge">SYSTEM READY</span>
+                        </div>
+                        <div class="bubble-content">
+                            Hello! I am your Groww Assistance. I provide highly factual information retrieved strictly from official scheme documents. How can I help you today?
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <form id="chatForm">
+                    <input type="text" id="userInput" placeholder="Ask anything about mutual funds..." autocomplete="off">
+                    <button type="submit" class="send-btn">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
+                    </button>
+                </form>
+            </div>
+        </main>
+
+        <!-- Right Sidebar (Sources) -->
+        <aside class="sidebar-right">
+            <div class="sources-header">
+                <h2>Sources Used</h2>
+                <p>Documents processed for this answer</p>
+            </div>
+            
+            <div class="sources-list" id="sourcesList">
+                <div class="empty-sources">Awaiting query...</div>
+            </div>
+
+
+        </aside>
+    </div>
+    <script src="script.js?v=3"></script>
+</body>
+</html>
